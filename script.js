@@ -221,12 +221,12 @@ bgm.onplay = bgm.onpause = musicState;
 /* ---------- finale ---------- */
 const yes = $("yes"), no = $("no"), arena = $("arena");
 let misses = 0, lastRun = 0;
-let decisionNotificationSent = false;
+let lastNotifiedDecision = null;
 
 // পাঠানো decision email — GitHub Pages-এর জন্য FormSubmit ব্যবহার করা হচ্ছে।
 async function sendDecisionNotification(decision) {
-  if (decisionNotificationSent) return;
-  decisionNotificationSent = true;
+  if (decision === lastNotifiedDecision) return;
+  lastNotifiedDecision = decision;
 
   const submittedAt = new Date().toLocaleString("en-IN", {
     dateStyle: "medium",
@@ -252,11 +252,11 @@ async function sendDecisionNotification(decision) {
 
     const data = await response.json().catch(() => ({}));
     if (String(data.success) !== "true") {
-      decisionNotificationSent = false;
+      lastNotifiedDecision = null;
       console.warn("Decision email was not accepted:", data.message || response.status);
     }
   } catch (error) {
-    decisionNotificationSent = false;
+    lastNotifiedDecision = null;
     console.warn("Could not send decision email:", error);
   }
 }
