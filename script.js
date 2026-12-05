@@ -221,6 +221,45 @@ bgm.onplay = bgm.onpause = musicState;
 /* ---------- finale ---------- */
 const yes = $("yes"), no = $("no"), arena = $("arena");
 let misses = 0, lastRun = 0;
+let decisionNotificationSent = false;
+
+// পাঠানো decision email — GitHub Pages-এর জন্য FormSubmit ব্যবহার করা হচ্ছে।
+async function sendDecisionNotification(decision) {
+  if (decisionNotificationSent) return;
+  decisionNotificationSent = true;
+
+  const submittedAt = new Date().toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata"
+  });
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/anubhabmgpt889@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name: "Bubu's decision",
+        _subject: "Bubu has made a decision",
+        decision,
+        submitted_at: submittedAt,
+        message: "Decision: " + decision + "\\nTime: " + submittedAt
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (String(data.success) !== "true") {
+      decisionNotificationSent = false;
+      console.warn("Decision email was not accepted:", data.message || response.status);
+    }
+  } catch (error) {
+    decisionNotificationSent = false;
+    console.warn("Could not send decision email:", error);
+  }
+}
 
 function runAway(e) {
   e.preventDefault();
@@ -243,6 +282,7 @@ function runAway(e) {
 no.addEventListener("touchstart", runAway, { passive: false });
 
 yes.onclick = () => {
+  sendDecisionNotification(CONFIG.finale.yes);
   arena.hidden = $("later").hidden = $("tease").hidden = $("laterMsg").hidden = true;
   $("after").hidden = false;
   $("after").focus();
@@ -250,4 +290,7 @@ yes.onclick = () => {
     setTimeout(() => hearts(innerWidth * Math.random(), innerHeight * 0.85, 18, 320), i * 350);
   }
 };
-$("later").onclick = () => { $("laterMsg").textContent = CONFIG.finale.laterMsg; };
+$("later").onclick = () => {
+  $("laterMsg").textContent = CONFIG.finale.laterMsg;
+  sendDecisionNotification(CONFIG.finale.later);
+};
