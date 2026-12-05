@@ -5,11 +5,11 @@
    ===================================================== */
 const CONFIG = {
   files: {
-    video:  "media/BUBU sorry.mp4",
-    poster: "media/poster.jpg",
-    song:   "media/sorry bubu gaan.mp4",
-    voice:  "media/voice.mp3",
-    music:  "media/tum_se_hi_flute.mp3"
+    video:  "BUBU sorry.mp4",
+    poster: "photo.1.jpeg",
+    song:   "sorry bubu gaan.mp4",
+    voice:  "voice .mp3",
+    music:  "tum_se_hi_flute.mp3"
   },
   intro: { line: "বুবু, একটু সময় দেবে?", button: "ভেতরে এসো" },
   apology: {
@@ -24,10 +24,8 @@ const CONFIG = {
   timeline: {
     title: "আমাদের গল্প",
     items: [                      // ✏️ ছবি আর ক্যাপশন
-      { src: "media/photos/1.jpg", caption: "যেদিন সব শুরু হল" },
-      { src: "media/photos/2.jpg", caption: "তোমার এই হাসিটা" },
-      { src: "media/photos/3.jpg", caption: "সেই ঘুরতে যাওয়ার দিন" },
-      { src: "media/photos/4.jpg", caption: "আরও অনেক দিন বাকি" }
+      { src: "photo.1.jpeg", caption: "যেদিন সব শুরু হল" },
+      { src: "photo.2.jpeg", caption: "তোমার এই হাসিটা" }
     ]
   },
   video: { title: "তোমাকে কিছু বলার ছিল", missing: "ভিডিওটা পাওয়া যায়নি।" },
