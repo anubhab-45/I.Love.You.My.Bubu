@@ -1,0 +1,91 @@
+/* ---- রং বদলাতে হলে শুধু এখানে (--rose = ওর প্রিয় রং) ---- */
+:root{
+  --rose:#d9879a; --wine:#5a1830; --cream:#f6ead9;
+  --bg:#17090f; --text:var(--cream); --soft:#d8c3b8; --card:#2a1019; --accent:var(--rose);
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6ead9; --text:#34101d; --soft:#6d4550; --card:#fffaf1; --accent:#8d2f4b}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:300 1.08rem/1.9 "Hind Siliguri",sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:"Galada","Hind Siliguri",cursive;font-weight:400;line-height:1.5;color:var(--accent)}
+h1{font-size:2.4rem} h2{font-size:2rem;margin-bottom:1.2rem}
+section{max-width:34rem;margin:0 auto;padding:5.5rem 1.4rem;text-align:center}
+.hint{color:var(--soft);margin-bottom:1.6rem}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;left:50%;top:10%;width:36rem;height:36rem;margin-left:-18rem;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(217,135,154,.2),transparent 65%);transform:translateY(var(--shift,0));will-change:transform}
+
+#intro{position:fixed;inset:0;z-index:50;background:#000;color:#f6ead9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;padding:1.5rem;text-align:center;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-line{font:400 1.8rem/1.7 "Galada",cursive;animation:fade 2.2s .5s both}
+#intro .btn{animation:fade 1.2s 2.4s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn{background:var(--wine);color:#f6ead9;border:1px solid var(--rose);border-radius:99px;padding:.65rem 1.8rem;box-shadow:0 0 24px rgba(217,135,154,.3)}
+.btn.ghost{background:var(--card);color:var(--text);box-shadow:none}
+.link{background:none;border:0;text-decoration:underline;color:var(--soft);margin-top:1rem;font-size:.95rem}
+.music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;background:var(--card);border:1px solid var(--accent);border-radius:99px;padding:.35rem 1rem;font-size:.9rem}
+
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity 1s,transform 1s}
+.js .reveal.show{opacity:1;transform:none}
+.apology{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.apology p{margin-top:1.4rem;font-size:1.2rem}
+
+#timeline{list-style:none;border-left:1px solid var(--accent);padding-left:1.3rem}
+#timeline li{margin-bottom:3rem;position:relative}
+#timeline li::before{content:"";position:absolute;left:-1.62rem;top:1.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.photo{background:#fffaf1;padding:.6rem .6rem .4rem;transform:rotate(-1.5deg);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+li:nth-child(even) .photo{transform:rotate(1.5deg)}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e8d6c8;color:#5a1830}
+.photo figcaption{font-family:"Galada",cursive;color:#4a1527;padding:.4rem}
+
+.video-frame{position:relative;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 0 50px rgba(217,135,154,.25)}
+video{display:block;width:100%;max-height:75vh;min-height:14rem;background:#000}
+.play-big,.play-small{border-radius:50%;background:var(--wine);border:1px solid var(--rose);display:grid;place-items:center;flex:none}
+.play-big{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px}
+.play-small{width:52px;height:52px}
+.play-big::after,.play-small::after{content:"";border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #f6ead9;margin-left:4px}
+.playing::after{width:14px;height:18px;border-width:0 4px;border-color:#f6ead9;margin:0}
+.missing{color:var(--soft);font-size:.9rem;margin-top:.8rem}
+
+.player{display:flex;align-items:center;gap:.8rem;background:var(--card);border-radius:99px;padding:.7rem 1rem}
+#wave{flex:1;display:flex;align-items:center;justify-content:space-between;height:42px;overflow:hidden}
+#wave i{width:3px;height:var(--h);background:var(--accent);border-radius:3px}
+.player.on #wave i{animation:wave .9s var(--d) ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleY(.3)}}
+#voiceTime{font-size:.85rem;min-width:2.6rem}
+#seek{width:100%;margin-top:1rem;accent-color:var(--accent)}
+
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.card{background:none;border:0;perspective:800px;min-height:11rem}
+.card span.inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.card.flipped span.inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:grid;place-items:center;padding:.8rem;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(217,135,154,.45)}
+.front{background:var(--wine);color:#f6ead9;font:400 2rem "Galada",cursive}
+.back{background:var(--card);transform:rotateY(180deg);font-size:1rem;line-height:1.7}
+
+#promises{list-style:none;text-align:left}
+#promises label{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 0;border-bottom:1px dashed rgba(217,135,154,.45);cursor:pointer}
+#promises input{width:1.4rem;height:1.4rem;margin-top:.3rem;accent-color:var(--wine);flex:none}
+
+.finale{min-height:100vh}
+#arena{position:relative;height:19rem;margin-top:1rem}
+#arena .btn{position:absolute;top:40%;white-space:nowrap;transition:left .25s,top .25s,transform .25s}
+#yes{left:8%;z-index:2} #no{left:56%;z-index:3}
+#tease{min-height:2rem;color:var(--soft)}
+.final-msg{font-size:1.25rem;margin:2rem 0}
+.date-plan{border:1px dashed var(--accent);border-radius:16px;padding:1.4rem;animation:fade 1.2s 1s both}
+.heart{position:fixed;z-index:55;pointer-events:none;color:var(--rose);animation:float var(--time,1.4s) ease-out forwards}
+@keyframes float{to{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .heart{display:none}
+}

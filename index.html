@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>বুবু, তোমার জন্য</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<div id="intro">
+  <p class="intro-line" data-t="intro.line"></p>
+  <button id="enter" class="btn" data-t="intro.button"></button>
+</div>
+
+<button id="musicBtn" class="music" aria-pressed="false" hidden></button>
+
+<main id="story">
+  <section class="reveal apology">
+    <h1 data-t="apology.title"></h1>
+    <div id="apologyLines"></div>
+  </section>
+
+  <section class="reveal">
+    <h2 data-t="timeline.title"></h2>
+    <ol id="timeline"></ol>
+  </section>
+
+  <section class="reveal" id="videoSec">
+    <h2 data-t="video.title"></h2>
+    <div class="video-frame">
+      <video id="video" preload="metadata" playsinline></video>
+      <button id="videoPlay" class="play-big" aria-label="ভিডিও চালাও"></button>
+    </div>
+    <p class="missing" id="videoMissing" hidden></p>
+  </section>
+
+  <section class="reveal" id="songSec">
+    <h2 data-t="song.title"></h2>
+    <div class="video-frame">
+      <video id="song" controls preload="metadata" playsinline aria-label="গানের ভিডিও"></video>
+    </div>
+    <p class="missing" id="songMissing" hidden></p>
+  </section>
+
+  <section class="reveal" id="voiceSec">
+    <h2 data-t="voice.title"></h2>
+    <p class="hint" data-t="voice.label"></p>
+    <div class="player">
+      <button id="voicePlay" class="play-small" aria-label="ভয়েস নোট চালাও"></button>
+      <div id="wave" aria-hidden="true"></div>
+      <span id="voiceTime">0:00</span>
+    </div>
+    <input id="seek" type="range" min="0" max="100" value="0" aria-label="ভয়েস নোট এগিয়ে বা পিছিয়ে নাও">
+    <audio id="voice" preload="metadata"></audio>
+    <p class="missing" id="voiceMissing" hidden></p>
+  </section>
+
+  <section class="reveal">
+    <h2 data-t="reasons.title"></h2>
+    <p class="hint" data-t="reasons.hint"></p>
+    <div id="cards"></div>
+  </section>
+
+  <section class="reveal">
+    <h2 data-t="promises.title"></h2>
+    <ul id="promises"></ul>
+  </section>
+
+  <section class="reveal finale" id="finale">
+    <h2 data-t="finale.question"></h2>
+    <div id="arena">
+      <button id="yes" class="btn" data-t="finale.yes"></button>
+      <button id="no" class="btn ghost" data-t="finale.no"></button>
+    </div>
+    <p id="tease" aria-live="polite"></p>
+    <button id="later" class="link" data-t="finale.later"></button>
+    <p id="laterMsg" aria-live="polite"></p>
+    <div id="after" hidden tabindex="-1">
+      <p class="final-msg" data-t="finale.message"></p>
+      <div class="date-plan">
+        <h3 data-t="finale.dateTitle"></h3>
+        <p data-t="finale.datePlan"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<audio id="bgm" loop preload="none"></audio>
+<script src="script.js"></script>
+</body>
+</html>
