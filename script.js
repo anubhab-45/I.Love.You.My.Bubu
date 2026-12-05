@@ -246,7 +246,7 @@ async function sendDecisionNotification(decision) {
         _subject: "Bubu has made a decision",
         decision,
         submitted_at: submittedAt,
-        message: "Decision: " + decision + "\\nTime: " + submittedAt
+        message: "Decision: " + decision + "\nTime: " + submittedAt
       })
     });
 
